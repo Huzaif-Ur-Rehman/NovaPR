@@ -1,0 +1,25 @@
+name: CI - basic checks
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check core files and folders
+        run: |
+          echo "Checking required files"
+          if [ ! -f index.html ]; then echo "index.html missing"; exit 1; fi
+          if [ ! -d css ]; then echo "css/ missing"; exit 1; fi
+          if [ ! -d js ]; then echo "js/ missing"; exit 1; fi
+      - name: Validate CSS braces
+        run: |
+          open=$(grep -o "{" css/style.css | wc -l || true)
+          close=$(grep -o "}" css/style.css | wc -l || true)
+          echo "open=$open close=$close"
+          if [ "$open" -ne "$close" ]; then echo "Unbalanced braces in css/style.css"; exit 1; fi
