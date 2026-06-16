@@ -1,0 +1,24 @@
+# macOS files
+.DS_Store
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json
+yarn.lock
+
+# VS Code
+.vscode/
+
+# Logs
+logs/
+*.log
+
+# OS files
+Thumbs.db
+
+# Build outputs
+dist/
+build/
